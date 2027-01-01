@@ -1,0 +1,31 @@
+name: Convert LFS images to real files
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout with LFS files
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Replace LFS pointers with real images
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git lfs ls-files | grep -q .; then
+            echo "No LFS files left. Nothing to do."
+            exit 0
+          fi
+          git rm -q .gitattributes
+          git add -A uploads
+          git commit -m "Fix images: store uploads as real files, not Git LFS pointers"
+          git push
