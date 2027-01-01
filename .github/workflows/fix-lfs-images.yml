@@ -12,20 +12,25 @@ jobs:
   convert:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout with LFS files
+      - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          lfs: true
 
       - name: Replace LFS pointers with real images
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          if ! git lfs ls-files | grep -q .; then
-            echo "No LFS files left. Nothing to do."
+          changed=0
+          while IFS= read -r f; do
+            if head -c 30 "$f" | grep -q "git-lfs.github.com"; then
+              echo "Downloading $f"
+              curl -fsSL "https://media.githubusercontent.com/media/Techno7Media/Jubobazar_project/main/$f" -o "$f"
+              changed=1
+            fi
+          done < <(git ls-files uploads)
+          if [ "$changed" = "0" ]; then
+            echo "No LFS pointers left. Nothing to do."
             exit 0
           fi
-          git rm -q .gitattributes
-          git add -A uploads
-          git commit -m "Fix images: store uploads as real files, not Git LFS pointers"
+          git add uploads
+          git commit -m "Fix images: store uploads as real image files"
           git push
