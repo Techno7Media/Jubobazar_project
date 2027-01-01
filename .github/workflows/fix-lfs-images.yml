@@ -21,7 +21,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           changed=0
           while IFS= read -r f; do
-            if head -c 30 "$f" | grep -q "git-lfs.github.com"; then
+            if head -c 40 "$f" | grep -q "git-lfs"; then
               echo "Downloading $f"
               curl -fsSL "https://media.githubusercontent.com/media/Techno7Media/Jubobazar_project/main/$f" -o "$f"
               changed=1
