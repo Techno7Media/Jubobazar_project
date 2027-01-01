@@ -1,0 +1,1 @@
+<?php return ['host'=>'localhost','name'=>'DBNAME','user'=>'DBUSER','pass'=>'DBPASS','setup_key'=>'CHANGE-THIS-LONG-RANDOM-TEXT','mail_from'=>'noreply@jubobazar.com','mail_name'=>'Jubo Bazar','site_url'=>'https://jubobazar.com'];
