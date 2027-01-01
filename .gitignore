@@ -1,0 +1,9 @@
+# Secrets and local config (never commit)
+config.php
+.env
+
+# Local / OS files
+.DS_Store
+Thumbs.db
+*.log
+_local/
