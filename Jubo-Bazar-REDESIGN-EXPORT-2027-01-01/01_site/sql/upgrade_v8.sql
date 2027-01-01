@@ -1,0 +1,2 @@
+-- only if you installed before v8 (adds the customer reviews table with admin moderation):
+CREATE TABLE IF NOT EXISTS reviews(id INT AUTO_INCREMENT PRIMARY KEY,product_id INT NOT NULL,user_id INT NULL,name VARCHAR(40) NOT NULL,rating TINYINT NOT NULL,body VARCHAR(400) NOT NULL,status ENUM('pending','approved','rejected') DEFAULT 'pending',created TIMESTAMP DEFAULT CURRENT_TIMESTAMP,INDEX(product_id,status),FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE CASCADE,FOREIGN KEY(user_id) REFERENCES users(id) ON DELETE SET NULL) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
