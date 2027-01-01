@@ -1,4 +1,0 @@
-<?php require __DIR__.'/lib.php';
-if($_SERVER['REQUEST_METHOD']==='POST'){if(!hash_equals($C['setup_key'],$_POST['key']??''))die('Wrong key');$e=strtolower(trim($_POST['email']));if(strlen($_POST['pass'])<10)die('Password min 10 chars');
-db()->prepare("INSERT INTO users(name,email,pass_hash,role) VALUES('Admin',?,?, 'admin') ON DUPLICATE KEY UPDATE pass_hash=VALUES(pass_hash),role='admin'")->execute([$e,password_hash($_POST['pass'],PASSWORD_DEFAULT)]);unlink(__FILE__);die('Admin created. This file deleted itself.');}
-?><form method="post" style="font:16px sans-serif;max-width:360px;margin:40px auto;display:grid;gap:8px"><input name="key" placeholder="setup_key from config.php" required><input name="email" type="email" placeholder="admin email" required><input name="pass" type="password" placeholder="password (10+ chars)" required><button>Create admin</button></form>
