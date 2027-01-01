@@ -24,9 +24,11 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Make image and API paths relative for Pages
+      - name: Prepare static site for Pages
         run: |
           sed -i 's#/uploads/#uploads/#g; s#/api.php#api.php#g' index.html
+          rm -f api.php lib.php make_admin.php config.sample.php .htaccess
+          rm -rf sql
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
